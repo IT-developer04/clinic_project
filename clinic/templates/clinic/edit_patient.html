@@ -1,0 +1,25 @@
+{% extends "clinic/base.html" %}
+{% block content %}
+<h3>Edit Patient</h3>
+
+<form method="post">
+    {% csrf_token %}
+    <input type="text" name="name" value="{{ patient.user.first_name }}" class="form-control mb-2">
+    
+    <input type="text" name="surname" value="{{ patient.user.last_name }}" class="form-control mb-2">
+    
+    <input type="number" name="age" value="{{ patient.age }}" class="form-control mb-2">
+    
+    <input type="text" name="diagnosis" value="{{ patient.diagnosis }}" class="form-control mb-2">
+    
+    <select name="doctor" class="form-control mb-3">
+        {% for doc in doctors %}
+            <option value="{{ doc.id }}" {% if doc.id == patient.doctor_id %}selected{% endif %}>
+                {{ doc.user.get_full_name }}
+            </option>
+        {% endfor %}
+    </select>
+    
+    <button type="submit" class="btn btn-primary">Save</button>
+</form>
+{% endblock %}

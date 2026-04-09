@@ -1,0 +1,27 @@
+{% extends "clinic/base.html" %}
+{% block content %}
+
+<h3>Make Appointment to doctor</h3>
+
+<form method="post">
+    {% csrf_token %}
+
+    <label>Doctor:</label>
+    <select name="doctor" class="form-control mb-3">
+        {% for doc in doctors %}
+        <option value="{{ doc.id }}">
+            Dr.{{ doc.user.get_full_name }}
+        </option>
+        {% endfor %}
+    </select>
+
+    <label>Date:</label>
+    <input type="text" name="date" class="form-control mb-3">
+
+    <label>Time:</label>
+    <input type="text" name="time" class="form-control mb-3">
+  
+    <button type="submit" class="btn btn-success">Save</button>
+</form>
+
+{% endblock %}

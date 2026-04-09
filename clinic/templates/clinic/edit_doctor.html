@@ -1,0 +1,12 @@
+{% extends "clinic/base.html" %}
+{% block content %}
+<h3>Edit Doctor</h3>
+
+<form method="post">
+    {% csrf_token %}
+    <input type="text" name="name" value="{{ doctor.user.first_name }}" class="form-control mb-2">
+    <input type="text" name="surname" value="{{ doctor.user.last_name }}" class="form-control mb-2">
+    <input type="text" name="specialization" value="{{ doctor.specialization }}" class="form-control mb-3">
+    <button class="btn btn-primary">Save</button>
+</form>
+{% endblock %}

@@ -1,0 +1,58 @@
+{% extends "clinic/base.html" %}
+
+{% block title %}Patient Panel{% endblock %}
+
+{% block content %}
+
+<div class="container mt-5" style="max-width: 900px;">
+
+    <h2 class="mb-4 fw-bold">Patient Dashboard</h2>
+
+    <div class="card border-0 shadow-sm rounded-4 p-4 mb-4">
+        <h4 class="mb-3">My Doctor</h4>
+
+        <div class="d-flex justify-content-between align-items-center flex-wrap gap-3">
+            <div>
+                <p class="mb-0 fs-5 fw-semibold">
+                    {{ patient.doctor.user.get_full_name }}
+                </p>
+            </div>
+
+            <a href="{% url 'chat' patient.id %}" class="btn btn-primary px-4 py-2 rounded-3">
+                💬 Chat
+            </a>
+        </div>
+    </div>
+
+    <div class="card border-0 shadow-sm rounded-4 p-4">
+        <h4 class="mb-3">My Appointments</h4>
+
+        {% if appointments %}
+            <div class="d-flex flex-column gap-3 mb-4">
+                {% for appointment in appointments %}
+                    <div class="border rounded-3 p-3 d-flex justify-content-between align-items-center flex-wrap gap-2">
+                        <div>
+                            <div class="fw-semibold">{{ appointment.appointment_date }}</div>
+                            <small class="text-muted">Appointment with doctor</small>
+                        </div>
+
+                        <div class="text-muted fw-semibold">
+                            {{ appointment.appointment_time }}
+                        </div>
+                    </div>
+                {% endfor %}
+            </div>
+        {% else %}
+            <p class="text-muted">No appointments yet</p>
+        {% endif %}
+
+        <div class="text-end">
+            <a href="{% url 'create_appointment_patient' %}" class="btn btn-success px-4 py-2 rounded-3">
+                + Make appointment
+            </a>
+        </div>
+    </div>
+
+</div>
+
+{% endblock %}
