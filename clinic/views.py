@@ -199,7 +199,7 @@ def create_appointment(request):
             if appointment.patient.doctor != appointment.doctor:
                 form.add_error('patient', 'Patient does not belongs to the Doctor')
             else:
-                appointment.save()
+                appointment.save()   
                 return redirect('dashboard')
 
     else:
@@ -275,6 +275,7 @@ def edit_patient(request, patient_id):
         'patient': patient,
         'doctors':doctors,
     })
+
 @login_required
 def edit_appointment(request, appointment_id):
     profile = Profile.objects.get(user=request.user)
@@ -387,8 +388,8 @@ def chat_view(request, patient_id):
         text = request.POST.get('text')
 
         Message.objects.create(
-            conversation=conversation,
-            sender=request.user,
+            conversation=conversation,    
+            sender=request.user,    
             receiver=patient.user,
             text=text
         )

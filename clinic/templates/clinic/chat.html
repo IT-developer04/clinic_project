@@ -45,11 +45,11 @@
 
     <button type="submit" class="btn btn-primary">Send</button>
 
-    {% if user.role == 'doctor' %}
+    {% if user.profile.role == 'doctor' %}
 
          <a href="{% url 'doctor_dashboard' %}" class="btn btn-secondary">Back</a>
 
-    {% elif user.role == 'patient' %}
+    {% elif user.profile.role == 'patient' %}
 
          <a href="{% url 'patient_dashboard' %}" class="btn btn-secondary">Back</a>
       

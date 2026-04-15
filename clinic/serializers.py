@@ -7,7 +7,7 @@ class PatientSerializer(serializers.ModelSerializer):
 
     class Meta:
         model = Patient
-        fields = ['id','first_name','last_name','age','diagnosis']
+        fields = ['id','first_name','last_name','age','diagnosis','doctor']
 
 class DoctorSerializer(serializers.ModelSerializer):
     first_name = serializers.CharField(source='user.first_name')  
@@ -15,7 +15,7 @@ class DoctorSerializer(serializers.ModelSerializer):
       
     class Meta:
         model = Doctor
-        fields = ['id','first_name','last_name']
+        fields = ['id','first_name','last_name','specialization']
 
 class AppointmentSerializer(serializers.ModelSerializer):
     patient_name = serializers.CharField(source='patient.user.first_name')
